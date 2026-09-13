@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 128" role="img" aria-labelledby="title desc">
+  <title id="title">Eric Dia Mason primary logo</title>
+  <desc id="desc">Trace symbol with the Eric Dia Mason wordmark and Systems and Data Architect descriptor.</desc>
+  <rect width="620" height="128" rx="18" fill="#F1EEE5"/>
+  <g transform="translate(16 16)">
+    <rect width="96" height="96" rx="23" fill="#151713"/>
+    <path d="M23 25h19l14 23M23 48h33M23 71h19l14-23M56 48h17" fill="none" stroke="#F1EEE5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="20" cy="25" r="5" fill="#D9FF43"/><circle cx="20" cy="48" r="5" fill="#2366FF"/><circle cx="20" cy="71" r="5" fill="#F1EEE5"/><circle cx="77" cy="48" r="7" fill="#FF5B35"/>
+  </g>
+  <text x="136" y="61" fill="#151713" font-family="Inter, Arial, sans-serif" font-size="37" font-weight="750" letter-spacing="-1.5">Eric Dia Mason</text>
+  <text x="138" y="88" fill="#565A50" font-family="SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2.2">SYSTEMS &amp; DATA ARCHITECT</text>
+</svg>
