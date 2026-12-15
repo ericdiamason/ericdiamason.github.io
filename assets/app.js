@@ -129,13 +129,32 @@
     const root = $('[data-credentials]');
     const credentials = data.credentials;
     if (!root || !credentials) return;
-    root.innerHTML = credentials.items.map(item => {
-      const body = `<small>${escapeHTML(item.issuer)}</small><b>${escapeHTML(item.name)}</b><span>${escapeHTML(item.date)}</span>`;
-      const kind = `credential ${escapeHTML(item.status)}`;
+    const prep = $('[data-credentials-prep]');
+    if (prep && credentials.inPreparation) {
+      const p = credentials.inPreparation;
+      prep.innerHTML = `<small>${escapeHTML(p.issuer)}</small><b>${escapeHTML(p.name)}</b><span>${escapeHTML(p.note)}</span>`;
+    }
+    const titles = Object.fromEntries(data.projects.map(project => [project.slug, project.title]));
+    const credential = item => {
+      const body = `<b>${escapeHTML(item.name)}</b><span>${escapeHTML(item.issuer)} · ${escapeHTML(item.date)}</span>`;
       return item.url
-        ? `<a class="${kind}" href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${body}<i aria-hidden="true">Verify ↗</i></a>`
-        : `<div class="${kind}">${body}</div>`;
-    }).join('');
+        ? `<li><a class="credential-link" href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${body}<i aria-hidden="true">Verify ↗</i></a></li>`
+        : `<li><div class="credential-link record">${body}</div></li>`;
+    };
+    root.innerHTML = credentials.domains.map(domain => `
+      <div class="credential-row" role="row">
+        <h3 role="cell">${escapeHTML(domain.title)}</h3>
+        <div role="cell" data-label="Credentials"><ul class="credential-list">${domain.credentials.map(credential).join('')}</ul></div>
+        <div role="cell" data-label="Built evidence">${domain.evidence.length
+          ? `<ul class="evidence-list">${domain.evidence.map(slug => `<li><a href="#${escapeHTML(slug)}" data-evidence="${escapeHTML(slug)}">${escapeHTML(titles[slug] || slug)} →</a></li>`).join('')}</ul>`
+          : '<span class="evidence-none">—</span>'}</div>
+      </div>`).join('');
+    $$('[data-evidence]').forEach(link => link.addEventListener('click', () => {
+      const project = document.getElementById(link.dataset.evidence);
+      if (!project) return;
+      project.classList.add('open');
+      $('[data-project-toggle]', project).setAttribute('aria-expanded', 'true');
+    }));
     const link = $('[data-credly-link]');
     if (link && credentials.profileUrl) link.href = credentials.profileUrl;
   };
