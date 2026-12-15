@@ -3,7 +3,8 @@ server {
     listen [::]:80;
     server_name ericdiamason.tech www.ericdiamason.tech;
 
-    root /var/www/eric-portfolio-v3;
+    # Serve the symlink that deploy/pull-deploy.sh switches atomically between releases.
+    root /var/www/portfolio/current;
     index index.html;
 
     location / {

@@ -154,6 +154,20 @@ h1 em { color: var(--blue); font-style: normal; }
 .project-links { grid-column: 1 / -1; display: flex; gap: 20px; padding: 15px 24px; background: var(--paper); }
 .project-links a { font-size: 12px; font-weight: 700; text-underline-offset: 4px; }
 
+.credentials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.credential { display: grid; align-content: space-between; gap: 10px; min-height: 164px; padding: 22px; background: var(--paper-2); color: var(--ink); text-decoration: none; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.credential small { font: 700 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.credential b { font-size: 17px; line-height: 1.25; letter-spacing: -.02em; }
+.credential span { font: 11px/1.4 var(--mono); color: var(--ink-soft); }
+.credential i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--orange); }
+.credential.progress { background: var(--paper); box-shadow: inset 4px 0 0 var(--orange); }
+.credential.progress small { color: var(--orange); }
+a.credential:hover { background: var(--ink); color: var(--paper); }
+a.credential:hover small { color: var(--acid); }
+a.credential:hover span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.credentials-note { margin: 22px 0 0; font-weight: 700; font-size: 14px; }
+.credentials-note a { text-underline-offset: 5px; }
+
 .experience-section { background: var(--paper-2); }
 .experience-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8vw; }
 .experience-intro .index { margin-bottom: 28px; }

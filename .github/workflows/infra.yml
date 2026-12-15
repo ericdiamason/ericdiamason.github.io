@@ -1,0 +1,36 @@
+name: infra
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", "deploy/**", ".github/workflows/infra.yml"]
+  pull_request:
+    paths: ["infra/**", "deploy/**", ".github/workflows/infra.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/gcp-mirror
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.5"
+      - name: Format (warning only)
+        run: terraform fmt -check -recursive -diff || echo "::warning::Run 'terraform fmt -recursive' in infra/gcp-mirror"
+      - name: Init without a backend
+        run: terraform init -backend=false -input=false
+      - name: Validate
+        run: terraform validate
+
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck infra/gcp-mirror/container/build.sh deploy/pull-deploy.sh deploy/rollback.sh

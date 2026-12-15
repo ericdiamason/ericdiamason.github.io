@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own values.
+project_id      = "your-project-id"
+billing_account = "000000-000000-000000"
+region          = "us-central1"
+budget_usd      = 5
+max_instances   = 2

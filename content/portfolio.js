@@ -2,7 +2,7 @@
 window.PORTFOLIO = {
   profile: {
     name: "Eric Dia Mason",
-    statement: "I find what is broken in critical data and operational systems, design the way forward, and lead practical solutions into use.",
+    statement: "I find what is broken in critical data, cloud and operational systems, design the way forward, and lead practical solutions into use.",
     email: "admin@ericdiamason.tech",
     github: "https://github.com/ericdiamason",
     linkedin: "https://www.linkedin.com/in/eric-mason-dba/"
@@ -12,7 +12,7 @@ window.PORTFOLIO = {
     { value: "20+", label: "years in data, systems and IT leadership" },
     { value: "04:00", label: "automated operational visibility before work begins" },
     { value: "625", label: "public-budget pages made queryable" },
-    { value: "E2E", label: "diagnosis, architecture and delivery" }
+    { value: "7", label: "Google Cloud skill badges, each verifiable on Credly" }
   ],
 
   symptoms: [
@@ -33,8 +33,8 @@ window.PORTFOLIO = {
       signal: "A decision-critical answer exists, but it is buried behind portals, spreadsheets or specialist access.",
       trace: "The decision, timing, source, access path, calculation and presentation layer.",
       response: "Design the shortest reliable path from source data to the person who must act on it.",
-      evidence: ["LEC wallet visibility", "Liberia EMIS", "Management reporting"],
-      project: "lec-wallet-visibility"
+      evidence: ["Utility wallet visibility", "Liberia EMIS", "Management reporting"],
+      project: "utility-wallet-visibility"
     },
     {
       id: "manual",
@@ -43,8 +43,8 @@ window.PORTFOLIO = {
       signal: "Skilled people repeat clicks, copy data, create accounts or fix the same exceptions every day.",
       trace: "Frequency, failure risk, handoffs, exception patterns and the real cost of delay.",
       response: "Automate the stable path, preserve human control for exceptions, and add an operational feedback loop.",
-      evidence: ["LEC balance automation", "REALISE field operations", "Scheduled data pipelines"],
-      project: "lec-wallet-visibility"
+      evidence: ["Wallet balance automation", "REALISE field operations", "Scheduled data pipelines"],
+      project: "utility-wallet-visibility"
     },
     {
       id: "integration",
@@ -55,6 +55,16 @@ window.PORTFOLIO = {
       response: "Create a pragmatic integration architecture with observable data movement and explicit failure handling.",
       evidence: ["Electricity vending integration", "OmniSight", "Secure cloud foundations"],
       project: "omnisight"
+    },
+    {
+      id: "cloud",
+      short: "We cannot prove our cloud is secure",
+      number: "05",
+      signal: "Infrastructure grew by hand. Nobody can show who has access to what, what is exposed, or how to rebuild it.",
+      trace: "Identity and access, network boundaries, logging, key management, and how every change is made and recorded.",
+      response: "Baseline the environment against a recognised benchmark, design a governed landing zone, and move changes into reviewed, repeatable code.",
+      evidence: ["GCP landing zone as code", "Zero-public-IP network", "Cloud security audit"],
+      project: "gcp-landing-zone"
     }
   ],
 
@@ -67,12 +77,12 @@ window.PORTFOLIO = {
 
   projects: [
     {
-      slug: "lec-wallet-visibility",
+      slug: "utility-wallet-visibility",
       number: "01",
       sector: "Electricity · Operational intelligence",
-      title: "LEC Wallet Balance Visibility",
+      title: "Utility Wallet Balance Visibility",
       executive: {
-        problem: "Libango's CEO needed the running LEC wallet balance before the business day, but obtaining it required navigating a multi-step portal.",
+        problem: "The CEO of an electricity vending company needed the running balance of the company's utility wallet before the business day, but obtaining it required navigating a multi-step portal.",
         intervention: "I designed a scheduled workflow that retrieves the balance, stores the observation and serves a direct executive view.",
         value: "The balance becomes available by 4:00 a.m. through one URL, reducing friction before daily operations begin. The reporting logic is being audited and hardened before broader claims are made."
       },
@@ -159,29 +169,99 @@ window.PORTFOLIO = {
       links: []
     },
     {
-      slug: "cloud-platform-architecture",
+      slug: "gcp-landing-zone",
       number: "06",
-      sector: "Cloud · Architecture labs",
-      title: "Secure Cloud Foundations",
+      sector: "Google Cloud · Governance as code",
+      title: "GCP Landing Zone as Code",
       executive: {
-        problem: "Cloud systems need trust boundaries, controlled connectivity and repeatable delivery—not a collection of isolated virtual machines.",
-        intervention: "I designed hands-on OCI and GCP environments to explore landing zones, network governance, security and application delivery.",
-        value: "The work demonstrates how I connect architecture decisions to security, availability and operations while deepening formal cloud expertise."
+        problem: "Cloud estates grow project by project, until nobody can show how they are organised, who changed what, or where the audit trail lives.",
+        intervention: "I built a Terraform landing zone on Google Cloud: a resource hierarchy separating non-production from production, a project-vending module, organisation-wide audit logs in BigQuery, and a pipeline that applies every change.",
+        value: "A repeatable, reviewable foundation where governance lives in version control. This is a personal reference build made while preparing for the Professional Cloud Architect exam, not a client system."
       },
       technical: {
-        architecture: "Organization and IAM controls → shared networks → tiered subnets → controlled egress and administration → application delivery.",
-        decisions: "Focused on repeatable policy, explicit network boundaries, least-privilege access and auditable infrastructure patterns.",
-        stack: ["GCP", "OCI", "IAM", "Networking", "Terraform", "CI/CD"]
+        architecture: "Git → Cloud Build (init, validate, plan, apply) → Terraform state in a versioned Cloud Storage bucket → folders, vended projects and an organisation log sink into a central BigQuery dataset.",
+        decisions: "Kept the platform layer apart from workload layers; stored state in an encrypted, versioned bucket with locking; ran the pipeline non-interactively with pinned Terraform and provider versions. Next: push-triggered builds, plan on pull requests and organisation policy constraints.",
+        stack: ["Terraform", "Cloud Build", "Resource Manager", "BigQuery", "Cloud Storage", "IAM"]
       },
       links: [
-        { label: "GCP landing zone", url: "https://github.com/ericdiamason/gcp-landing-zone" },
-        { label: "Governance lab", url: "https://github.com/ericdiamason/gcp-network-governance-lab" }
+        { label: "Source", url: "https://github.com/ericdiamason/gcp-landing-zone" }
       ]
+    },
+    {
+      slug: "gcp-zero-public-ip-network",
+      number: "07",
+      sector: "Google Cloud · Network security",
+      title: "Zero-Public-IP Network on GCP",
+      executive: {
+        problem: "Workloads exposed to the internet, and administrators reaching them through open management ports, are among the most common avoidable cloud risks.",
+        intervention: "I designed and scripted a private network: a custom-mode VPC with no default firewall rules, a private subnet, managed outbound access through Cloud NAT, and administrator access only through Identity-Aware Proxy.",
+        value: "No workload has a public address, and every administrative session is tied to an identity. This is a lab build with a runbook; the next step is Terraform and a true Shared VPC with host and service projects."
+      },
+      technical: {
+        architecture: "Administrator → Identity-Aware Proxy → private VM with no external IP inside a custom-mode VPC → Cloud Router and Cloud NAT for outbound traffic only.",
+        decisions: "Chose identity-mediated administration over bastion hosts or open SSH; made egress managed and stateful so workloads never need public addresses; documented each component with its governance purpose.",
+        stack: ["VPC", "Cloud NAT", "Cloud Router", "Identity-Aware Proxy", "Firewall rules", "Compute Engine"]
+      },
+      links: [
+        { label: "Source", url: "https://github.com/ericdiamason/gcp-network-governance-lab" }
+      ]
+    },
+    {
+      slug: "hipaa-hybrid-blueprint",
+      number: "08",
+      sector: "Google Cloud · Compliance architecture",
+      title: "HIPAA Hybrid Migration Blueprint",
+      executive: {
+        problem: "A healthcare software provider must leave an expiring data centre without downtime, log every access to patient data, and prevent exfiltration.",
+        intervention: "I worked the Professional Cloud Architect EHR Healthcare case study into a requirement-to-service design: phased migration, a VPC Service Controls perimeter, customer-managed keys in Cloud HSM, an encrypted hybrid link and regional high availability.",
+        value: "It shows how a compliance requirement becomes a specific, named control. This is a design exercise against a published case study, not a production system."
+      },
+      technical: {
+        architecture: "On-premises → HA VPN or Interconnect with IPsec → VPC Service Controls perimeter around GKE, databases, Cloud Storage and the Healthcare API → customer-managed encryption keys backed by Cloud HSM.",
+        decisions: "Mapped each requirement to one named control; enforced Data Access audit logs for health data; chose regional, multi-zone services to meet the availability target.",
+        stack: ["VPC Service Controls", "Cloud HSM", "CMEK", "HA VPN", "GKE", "Cloud Spanner", "Healthcare API"]
+      },
+      links: [
+        { label: "Source", url: "https://github.com/ericdiamason/ehr-healthcare-hipaa-security" }
+      ]
+    },
+    {
+      slug: "oci-secure-operations",
+      number: "09",
+      sector: "Oracle Cloud · Production infrastructure",
+      title: "Secure Operations on OCI",
+      executive: {
+        problem: "Production systems for a utility business and its partners had to be reachable, auditable and recoverable, not merely running.",
+        intervention: "I deliver and secure OCI environments: a hardened server defined in Terraform for an external operator, a CIS Benchmark audit across a tenancy, load balancing with automated certificates, and recovery of a stalled reporting pipeline.",
+        value: "Controls are applied in code or with checkpoints, and verified from outside the network. Client details are withheld; I can walk through the work in detail."
+      },
+      technical: {
+        architecture: "Terraform-defined VCN, a single network security group and a shielded instance with a customer-managed key; Oracle's CIS compliance tooling for the tenancy audit; an OCI load balancer with host-based routing and DNS-challenge certificates.",
+        decisions: "Kept infrastructure controls separate from application settings owned by developers; designed health checks per backend; closed management ports and bound internal APIs to localhost behind nginx.",
+        stack: ["OCI", "Terraform", "Vault", "Cloud Guard", "Load Balancer", "nginx", "CIS Benchmark"]
+      },
+      links: []
     }
   ],
 
+  credentials: {
+    profileUrl: "https://www.credly.com/users/eric-mason.a8470a04",
+    items: [
+      { issuer: "Google Cloud", name: "Professional Cloud Architect", date: "Exam in preparation", status: "progress", url: "" },
+      { issuer: "Oracle", name: "AI Autonomous Database 2025 Certified Professional", date: "Issued Sep 2025 · valid to Sep 2027", status: "verified", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=B44C687572E7CAE48BAF9D7A7CFBF0A4EF8F0AB6D64CA7B075DCC31BB43E06A4" },
+      { issuer: "Google Cloud", name: "Cloud Architecture: Design, Implement, and Manage", date: "Dec 3, 2026", status: "verified", url: "https://www.credly.com/badges/6abda4b5-66f6-455d-a685-f739e1fe0f60" },
+      { issuer: "Google Cloud", name: "Manage Kubernetes in Google Cloud", date: "Dec 4, 2026", status: "verified", url: "https://www.credly.com/badges/7deec605-14d3-4bd7-b448-412654e69a94" },
+      { issuer: "Google Cloud", name: "Develop Serverless Applications on Cloud Run", date: "Dec 8, 2026", status: "verified", url: "https://www.credly.com/badges/1044ff9b-96c9-4ea5-928f-61fe15e41c15" },
+      { issuer: "Google Cloud", name: "Engineer AI Agents with Agent Development Kit", date: "Dec 5, 2026", status: "verified", url: "https://www.credly.com/badges/a6c422a8-c139-4546-a938-92acfaeb98e2" },
+      { issuer: "Google Cloud", name: "Implement Cloud Security Fundamentals", date: "Nov 26, 2026", status: "verified", url: "https://www.credly.com/badges/52b2558c-75b1-4234-9a0a-f3c494707fb0" },
+      { issuer: "Google Cloud", name: "Set Up an App Dev Environment", date: "Nov 25, 2026", status: "verified", url: "https://www.credly.com/badges/65bef882-2c0c-4026-915c-c771c43aab5c" },
+      { issuer: "Google Cloud", name: "Implement Load Balancing on Compute Engine", date: "Nov 4, 2026", status: "verified", url: "https://www.credly.com/badges/84cacb4b-5fc1-41f5-b827-7c7322659ea8" },
+      { issuer: "University of Cape Town", name: "Executive Certificate in IT Management", date: "Oct 2022 to Jan 2023", status: "record", url: "" }
+    ]
+  },
+
   experience: [
-    { period: "Current", organization: "Libango Holdings", role: "Head of IT", summary: "Technology leadership for an electricity vending and integration platform, spanning transaction operations, partner connectivity, infrastructure, reconciliation and executive reporting." },
+    { period: "Current", organization: "Electricity vending and integration company", role: "Head of IT", summary: "Technology leadership for an electricity vending and integration platform, spanning transaction operations, partner connectivity, infrastructure, reconciliation and executive reporting." },
     { period: "Recent", organization: "REALISE Project / Liberia Household Social Registry", role: "MIS Officer & Systems Consultant", summary: "MIS and social-registry delivery across field operations, data quality, application workflows, user administration, targeting and reporting." },
     { period: "9+ years", organization: "MTN Liberia", role: "Database Specialist, DBA & Customer Applications Supervisor", summary: "Database administration, application support and team responsibility in a high-volume telecommunications environment." }
   ]

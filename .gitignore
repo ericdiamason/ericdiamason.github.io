@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfplan
+crash.log
+
+# Build output
+_site/
+
+# Never commit credentials
+*.pem
+*.key
+.env
