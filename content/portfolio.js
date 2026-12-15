@@ -3,7 +3,7 @@ window.PORTFOLIO = {
   profile: {
     name: "Eric Dia Mason",
     statement: "I find what is broken in critical data, cloud and operational systems, design the way forward, and lead practical solutions into use.",
-    email: "admin@ericdiamason.tech",
+    email: "masonericd@gmail.com",
     github: "https://github.com/ericdiamason",
     linkedin: "https://www.linkedin.com/in/eric-mason-dba/"
   },
