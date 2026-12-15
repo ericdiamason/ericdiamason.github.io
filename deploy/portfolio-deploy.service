@@ -1,0 +1,18 @@
+[Unit]
+Description=Fetch and publish the portfolio release
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=portfolio-deploy
+Group=nginx
+Environment=BASE=/var/www/portfolio
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=HOME=/var/www/portfolio/.home
+ExecStart=/opt/portfolio-deploy/pull-deploy.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/portfolio

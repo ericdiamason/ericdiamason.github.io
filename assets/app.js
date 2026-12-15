@@ -125,6 +125,21 @@
     `).join('');
   };
 
+  const renderCredentials = () => {
+    const root = $('[data-credentials]');
+    const credentials = data.credentials;
+    if (!root || !credentials) return;
+    root.innerHTML = credentials.items.map(item => {
+      const body = `<small>${escapeHTML(item.issuer)}</small><b>${escapeHTML(item.name)}</b><span>${escapeHTML(item.date)}</span>`;
+      const kind = `credential ${escapeHTML(item.status)}`;
+      return item.url
+        ? `<a class="${kind}" href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${body}<i aria-hidden="true">Verify ↗</i></a>`
+        : `<div class="${kind}">${body}</div>`;
+    }).join('');
+    const link = $('[data-credly-link]');
+    if (link && credentials.profileUrl) link.href = credentials.profileUrl;
+  };
+
   const setupTheme = () => {
     const saved = localStorage.getItem('edm-theme');
     if (saved) document.documentElement.dataset.theme = saved;
@@ -163,6 +178,7 @@
   renderDiagnostic();
   renderMethod();
   renderProjects();
+  renderCredentials();
   renderExperience();
   setupViewSwitch();
   setupTheme();

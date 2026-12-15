@@ -4,7 +4,7 @@
 
 **Professional name:** Eric Dia Mason
 
-**Descriptor:** Systems & Data Architect
+**Descriptor:** Data & Cloud Architect (changed from "Systems & Data Architect" in December 2026, when cloud architecture became a core offer)
 
 **Positioning line:** Bring me the symptom. I’ll trace the system.
 
