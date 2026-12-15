@@ -56,11 +56,21 @@ if (d) {
   }
   const c = d.credentials || {};
   if (!isHttps(c.profileUrl)) fail("credentials.profileUrl must be https");
-  for (const i of c.items || []) {
-    for (const f of ["issuer", "name", "date", "status"]) if (!i[f]) fail(`credential '${i.name}' is missing ${f}`);
-    if (!["verified", "progress", "record"].includes(i.status)) fail(`credential '${i.name}' has unknown status '${i.status}'`);
-    if (i.status === "verified" && !isHttps(i.url)) fail(`verified credential '${i.name}' needs an https verification url`);
-    if (i.status !== "verified" && i.url) fail(`credential '${i.name}' is not verified, so it must not carry a url`);
+  if (!c.inPreparation || !c.inPreparation.name) fail("credentials.inPreparation needs a name");
+  if (!Array.isArray(c.domains) || !c.domains.length) fail("credentials.domains must be a non-empty array");
+  const seen = new Set();
+  for (const dom of c.domains || []) {
+    if (!dom.title) fail("a credentials domain has no title");
+    if (!Array.isArray(dom.credentials) || !dom.credentials.length) fail(`domain '${dom.title}' has no credentials`);
+    for (const slug of dom.evidence || []) if (!slugs.includes(slug)) fail(`domain '${dom.title}' points to unknown project '${slug}'`);
+    for (const i of dom.credentials || []) {
+      for (const f of ["issuer", "name", "date", "status"]) if (!i[f]) fail(`credential '${i.name}' is missing ${f}`);
+      if (seen.has(i.name)) fail(`credential '${i.name}' appears twice`);
+      seen.add(i.name);
+      if (!["verified", "record"].includes(i.status)) fail(`credential '${i.name}' has unknown status '${i.status}'`);
+      if (i.status === "verified" && !isHttps(i.url)) fail(`verified credential '${i.name}' needs an https verification url`);
+      if (i.status === "record" && i.url) fail(`credential '${i.name}' is a record without verification, so it must not carry a url`);
+    }
   }
   if (!/^mailto:|@/.test(String((d.profile || {}).email || ""))) fail("profile.email looks wrong");
 }
@@ -96,4 +106,4 @@ const SKIP = new Set([".git", "node_modules", "_site"]);
 })(ROOT);
 
 if (errors.length) { console.error("CONTENT CHECK FAILED"); errors.forEach((e) => console.error(" - " + e)); process.exit(1); }
-console.log(`content check passed: ${d.projects.length} projects, ${d.symptoms.length} symptoms, ${d.credentials.items.length} credentials`);
+console.log(`content check passed: ${d.projects.length} projects, ${d.symptoms.length} symptoms, ${[...(d.credentials.domains || [])].reduce((n, x) => n + x.credentials.length, 0)} credentials in ${d.credentials.domains.length} domains`);

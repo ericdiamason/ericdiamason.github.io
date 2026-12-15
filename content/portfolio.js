@@ -12,7 +12,7 @@ window.PORTFOLIO = {
     { value: "20+", label: "years in data, systems and IT leadership" },
     { value: "04:00", label: "automated operational visibility before work begins" },
     { value: "625", label: "public-budget pages made queryable" },
-    { value: "7", label: "Google Cloud skill badges, each verifiable on Credly" }
+    { value: "8", label: "Google Cloud skill badges, each verifiable online" }
   ],
 
   symptoms: [
@@ -246,17 +246,56 @@ window.PORTFOLIO = {
 
   credentials: {
     profileUrl: "https://www.credly.com/users/eric-mason.a8470a04",
-    items: [
-      { issuer: "Google Cloud", name: "Professional Cloud Architect", date: "Exam in preparation", status: "progress", url: "" },
-      { issuer: "Oracle", name: "AI Autonomous Database 2025 Certified Professional", date: "Issued Sep 2025 · valid to Sep 2027", status: "verified", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=B44C687572E7CAE48BAF9D7A7CFBF0A4EF8F0AB6D64CA7B075DCC31BB43E06A4" },
-      { issuer: "Google Cloud", name: "Cloud Architecture: Design, Implement, and Manage", date: "Dec 3, 2026", status: "verified", url: "https://www.credly.com/badges/6abda4b5-66f6-455d-a685-f739e1fe0f60" },
-      { issuer: "Google Cloud", name: "Manage Kubernetes in Google Cloud", date: "Dec 4, 2026", status: "verified", url: "https://www.credly.com/badges/7deec605-14d3-4bd7-b448-412654e69a94" },
-      { issuer: "Google Cloud", name: "Develop Serverless Applications on Cloud Run", date: "Dec 8, 2026", status: "verified", url: "https://www.credly.com/badges/1044ff9b-96c9-4ea5-928f-61fe15e41c15" },
-      { issuer: "Google Cloud", name: "Engineer AI Agents with Agent Development Kit", date: "Dec 5, 2026", status: "verified", url: "https://www.credly.com/badges/a6c422a8-c139-4546-a938-92acfaeb98e2" },
-      { issuer: "Google Cloud", name: "Implement Cloud Security Fundamentals", date: "Nov 26, 2026", status: "verified", url: "https://www.credly.com/badges/52b2558c-75b1-4234-9a0a-f3c494707fb0" },
-      { issuer: "Google Cloud", name: "Set Up an App Dev Environment", date: "Nov 25, 2026", status: "verified", url: "https://www.credly.com/badges/65bef882-2c0c-4026-915c-c771c43aab5c" },
-      { issuer: "Google Cloud", name: "Implement Load Balancing on Compute Engine", date: "Nov 4, 2026", status: "verified", url: "https://www.credly.com/badges/84cacb4b-5fc1-41f5-b827-7c7322659ea8" },
-      { issuer: "University of Cape Town", name: "Executive Certificate in IT Management", date: "Oct 2022 to Jan 2023", status: "record", url: "" }
+    inPreparation: { issuer: "Google Cloud", name: "Professional Cloud Architect", note: "Exam in preparation" },
+    // Each domain pairs credentials with the case studies (by project slug) that show the skill applied.
+    // Rule: only pair a credential with work that really exists on this site.
+    domains: [
+      {
+        title: "Architecture and governance",
+        credentials: [
+          { issuer: "Google Cloud", name: "Cloud Architecture: Design, Implement, and Manage", date: "Dec 3, 2026", status: "verified", url: "https://www.credly.com/badges/6abda4b5-66f6-455d-a685-f739e1fe0f60" }
+        ],
+        evidence: ["gcp-landing-zone"]
+      },
+      {
+        title: "Security and compliance",
+        credentials: [
+          { issuer: "Google Cloud", name: "Implement Cloud Security Fundamentals", date: "Nov 26, 2026", status: "verified", url: "https://www.credly.com/badges/52b2558c-75b1-4234-9a0a-f3c494707fb0" }
+        ],
+        evidence: ["gcp-zero-public-ip-network", "hipaa-hybrid-blueprint"]
+      },
+      {
+        title: "Networking and load balancing",
+        credentials: [
+          { issuer: "Google Cloud", name: "Implement Load Balancing on Compute Engine", date: "Nov 4, 2026", status: "verified", url: "https://www.credly.com/badges/84cacb4b-5fc1-41f5-b827-7c7322659ea8" },
+          { issuer: "Google Cloud", name: "Google Cloud Fundamentals: Core Infrastructure", date: "Sep 7, 2026", status: "verified", url: "https://www.skills.google/public_profiles/e3b1460e-41e1-40ff-86cd-beefbdf9dbab/badges/27705522" }
+        ],
+        evidence: ["gcp-zero-public-ip-network", "oci-secure-operations"]
+      },
+      {
+        title: "Containers and serverless",
+        credentials: [
+          { issuer: "Google Cloud", name: "Manage Kubernetes in Google Cloud", date: "Dec 4, 2026", status: "verified", url: "https://www.credly.com/badges/7deec605-14d3-4bd7-b448-412654e69a94" },
+          { issuer: "Google Cloud", name: "Develop Serverless Applications on Cloud Run", date: "Dec 8, 2026", status: "verified", url: "https://www.credly.com/badges/1044ff9b-96c9-4ea5-928f-61fe15e41c15" },
+          { issuer: "Google Cloud", name: "Set Up an App Dev Environment", date: "Nov 25, 2026", status: "verified", url: "https://www.credly.com/badges/65bef882-2c0c-4026-915c-c771c43aab5c" }
+        ],
+        evidence: ["hipaa-hybrid-blueprint"]
+      },
+      {
+        title: "Data, databases and AI",
+        credentials: [
+          { issuer: "Oracle", name: "AI Autonomous Database 2025 Certified Professional", date: "Issued Sep 2025 · valid to Sep 2027", status: "verified", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=B44C687572E7CAE48BAF9D7A7CFBF0A4EF8F0AB6D64CA7B075DCC31BB43E06A4" },
+          { issuer: "Google Cloud", name: "Engineer AI Agents with Agent Development Kit", date: "Dec 5, 2026", status: "verified", url: "https://www.credly.com/badges/a6c422a8-c139-4546-a938-92acfaeb98e2" }
+        ],
+        evidence: ["liberia-emis"]
+      },
+      {
+        title: "Leadership and delivery",
+        credentials: [
+          { issuer: "University of Cape Town", name: "Executive Certificate in IT Management", date: "Oct 2022 to Jan 2023", status: "record", url: "" }
+        ],
+        evidence: []
+      }
     ]
   },
 
