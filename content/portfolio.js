@@ -241,6 +241,30 @@ window.PORTFOLIO = {
         stack: ["OCI", "Terraform", "Vault", "Cloud Guard", "Load Balancer", "nginx", "CIS Benchmark"]
       },
       links: []
+    },
+    {
+      slug: "cloud-run-visitor-counter",
+      number: "10",
+      sector: "Google Cloud · Serverless",
+      title: "Serverless API on Cloud Run with Firestore",
+      executive: {
+        problem: "A public page needed a live visitor count, and the aim was to build it the way production serverless services are built: no servers to patch, a runtime identity with the smallest useful permissions, and a footprint that costs nothing while idle.",
+        intervention: "I built a Python API on Cloud Run that increments one Firestore document, running as a dedicated service account that can read and write data and nothing else. Source deploys go through Cloud Build and Artifact Registry. A static page on Firebase Hosting calls the API through a same-origin rewrite, so visitors see one HTTPS address on a custom subdomain.",
+        value: "A working public service with a small, auditable surface. A first version used a load balancer and Cloud CDN defined in Terraform; its hourly charge applies even with no traffic, so I replaced it with Firebase Hosting, which provides the CDN and certificate without that charge. This is a demonstration build: the source, the permission history and a hardening backlog are in the repository."
+      },
+      technical: {
+        architecture: "Visitor → Firebase Hosting (global CDN, managed certificate, static page) → /api rewrite → Cloud Run service (Flask on gunicorn, non-root container, scales to zero) → Firestore in Native mode over gRPC. Delivery runs source → Cloud Build → Artifact Registry → a new Cloud Run revision. Request logs and metrics go to Cloud Logging and Cloud Monitoring.",
+        decisions: "Used one atomic Firestore increment so concurrent visitors cannot overwrite each other, returned generic errors while logging the detail, and sent no-store headers so the CDN never serves a stale count. Gave the runtime identity the Firestore data role only; the next step is to scope it to the single database with an IAM condition. Worked through the Cloud Build, Artifact Registry and Cloud Storage permission failures of a first source deploy and recorded the remaining broad storage grant as a hardening item. Replaced a billable load balancer with Hosting after pricing it, and serve the page under a strict content security policy.",
+        stack: ["Cloud Run", "Firestore", "Firebase Hosting", "Cloud Build", "Artifact Registry", "IAM", "Cloud Logging", "Cloud Monitoring", "Docker", "Python", "Terraform"]
+      },
+      diagram: {
+        src: "assets/diagrams/cloud-run-visitor-counter.svg",
+        alt: "Architecture diagram. A visitor reaches Firebase Hosting, which rewrites /api to a Cloud Run service running as a least-privilege service account that increments a Firestore document. Cloud Build and Artifact Registry deliver the container image. Cloud Run sends logs and metrics to Cloud Logging and Cloud Monitoring."
+      },
+      links: [
+        { label: "Source", url: "https://github.com/ericdiamason/gcp-serverless-visitor-counter" },
+        { label: "Live demo", url: "https://counter.ericdiamason.tech/" }
+      ]
     }
   ],
 
@@ -262,7 +286,7 @@ window.PORTFOLIO = {
         credentials: [
           { issuer: "Google Cloud", name: "Implement Cloud Security Fundamentals", date: "Nov 26, 2026", status: "verified", url: "https://www.credly.com/badges/52b2558c-75b1-4234-9a0a-f3c494707fb0" }
         ],
-        evidence: ["gcp-zero-public-ip-network", "hipaa-hybrid-blueprint"]
+        evidence: ["gcp-zero-public-ip-network", "hipaa-hybrid-blueprint", "cloud-run-visitor-counter"]
       },
       {
         title: "Networking and load balancing",
@@ -279,7 +303,7 @@ window.PORTFOLIO = {
           { issuer: "Google Cloud", name: "Develop Serverless Applications on Cloud Run", date: "Dec 8, 2026", status: "verified", url: "https://www.credly.com/badges/1044ff9b-96c9-4ea5-928f-61fe15e41c15" },
           { issuer: "Google Cloud", name: "Set Up an App Dev Environment", date: "Nov 25, 2026", status: "verified", url: "https://www.credly.com/badges/65bef882-2c0c-4026-915c-c771c43aab5c" }
         ],
-        evidence: ["hipaa-hybrid-blueprint"]
+        evidence: ["hipaa-hybrid-blueprint", "cloud-run-visitor-counter"]
       },
       {
         title: "Data, databases and AI",

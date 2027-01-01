@@ -67,6 +67,7 @@
         <div class="detail-block"><small>ARCHITECTURE</small><p>${escapeHTML(project.technical.architecture)}</p></div>
         <div class="detail-block"><small>DESIGN DECISIONS</small><p>${escapeHTML(project.technical.decisions)}</p></div>
         <div class="detail-block"><small>TECHNOLOGY</small><div class="stack">${project.technical.stack.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div></div>
+        ${project.diagram ? `<figure class="project-diagram"><div class="diagram-scroll"><img src="${escapeHTML(project.diagram.src)}" alt="${escapeHTML(project.diagram.alt)}" loading="lazy" decoding="async"></div><figcaption><a href="${escapeHTML(project.diagram.src)}" target="_blank" rel="noreferrer">Open the diagram full size ↗</a></figcaption></figure>` : ''}
       `;
     }
     return `
