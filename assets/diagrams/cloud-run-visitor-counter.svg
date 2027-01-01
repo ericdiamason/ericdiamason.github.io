@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-labelledby="t d">
+  <title id="t">Serverless visitor counter on Google Cloud</title>
+  <desc id="d">A browser calls Firebase Hosting, which serves a static page and rewrites /api to a Cloud Run service running as a dedicated service account. The service increments a Firestore document. Source code is built by Cloud Build into Artifact Registry and deployed to Cloud Run. Cloud Run sends logs and metrics to Cloud Logging and Cloud Monitoring.</desc>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#151713"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2366ff"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5b35"/></marker>
+    <style>
+      text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #151713; }
+      .h { font-size: 13px; font-weight: 700; }
+      .s { font-size: 10.5px; fill: #565a50; }
+      .m { font-size: 10.5px; }
+      .box { fill: #fbf9f2; stroke: #151713; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1000" height="450" fill="#f1eee5"/>
+  <rect x="200" y="16" width="784" height="418" fill="none" stroke="#565a50" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="214" y="36" class="s">GOOGLE CLOUD PROJECT</text>
+
+  <!-- Row 1: request path -->
+  <rect class="box" x="20" y="70" width="150" height="100"/>
+  <text x="95" y="108" text-anchor="middle" class="h">Visitor</text>
+  <text x="95" y="128" text-anchor="middle" class="s">any browser</text>
+
+  <rect class="box" x="230" y="60" width="200" height="120" style="stroke:#2366ff"/>
+  <text x="330" y="86" text-anchor="middle" class="h">Firebase Hosting</text>
+  <text x="330" y="108" text-anchor="middle" class="s">global CDN, managed HTTPS</text>
+  <text x="330" y="126" text-anchor="middle" class="s">custom subdomain</text>
+  <text x="330" y="144" text-anchor="middle" class="s">serves the static page</text>
+
+  <rect class="box" x="500" y="60" width="250" height="120"/>
+  <text x="625" y="84" text-anchor="middle" class="h">Cloud Run</text>
+  <text x="625" y="104" text-anchor="middle" class="m">visitor-counter-service</text>
+  <text x="625" y="122" text-anchor="middle" class="s">us-central1 · scales to zero</text>
+  <rect x="512" y="138" width="226" height="28" fill="#d9ff43" stroke="#151713" stroke-width="1"/>
+  <text x="625" y="156" text-anchor="middle" class="m">visitor-counter-sa · datastore.user</text>
+
+  <rect class="box" x="810" y="60" width="150" height="120" style="stroke:#ff5b35"/>
+  <text x="885" y="86" text-anchor="middle" class="h">Firestore</text>
+  <text x="885" y="108" text-anchor="middle" class="s">Native mode</text>
+  <text x="885" y="126" text-anchor="middle" class="s">metrics / counter</text>
+  <text x="885" y="144" text-anchor="middle" class="s">us-central1</text>
+
+  <line x1="172" y1="120" x2="228" y2="120" stroke="#151713" stroke-width="1.8" marker-end="url(#ak)"/>
+  <text x="200" y="112" text-anchor="middle" class="s">HTTPS</text>
+  <line x1="432" y1="120" x2="498" y2="120" stroke="#151713" stroke-width="1.8" marker-end="url(#ak)"/>
+  <text x="465" y="110" text-anchor="middle" class="s">/api</text>
+  <text x="465" y="140" text-anchor="middle" class="s">rewrite</text>
+  <line x1="752" y1="120" x2="808" y2="120" stroke="#151713" stroke-width="1.8" marker-end="url(#ak)"/>
+  <text x="780" y="110" text-anchor="middle" class="s">gRPC</text>
+  <text x="780" y="140" text-anchor="middle" class="s">+1</text>
+
+  <!-- Row 2: delivery and operations -->
+  <rect class="box" x="225" y="260" width="130" height="80" style="stroke-dasharray:5 4;stroke:#2366ff"/>
+  <text x="290" y="291" text-anchor="middle" class="h">Source</text>
+  <text x="290" y="311" text-anchor="middle" class="s">app + Dockerfile</text>
+  <rect class="box" x="385" y="260" width="130" height="80" style="stroke-dasharray:5 4;stroke:#2366ff"/>
+  <text x="450" y="291" text-anchor="middle" class="h">Cloud Build</text>
+  <text x="450" y="311" text-anchor="middle" class="s">builds the image</text>
+  <rect class="box" x="535" y="260" width="150" height="80" style="stroke-dasharray:5 4;stroke:#2366ff"/>
+  <text x="610" y="291" text-anchor="middle" class="h">Artifact Registry</text>
+  <text x="610" y="311" text-anchor="middle" class="s">stores the image</text>
+
+  <line x1="357" y1="300" x2="383" y2="300" stroke="#2366ff" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <line x1="517" y1="300" x2="533" y2="300" stroke="#2366ff" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <line x1="610" y1="258" x2="610" y2="182" stroke="#2366ff" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="620" y="226" class="s">deploy</text>
+  <text x="620" y="240" class="s">revision</text>
+
+  <rect class="box" x="720" y="260" width="240" height="80" style="stroke:#ff5b35"/>
+  <text x="840" y="287" text-anchor="middle" class="h">Cloud Logging</text>
+  <text x="840" y="305" text-anchor="middle" class="h">Cloud Monitoring</text>
+  <text x="840" y="326" text-anchor="middle" class="s">request logs and metrics</text>
+  <line x1="735" y1="182" x2="735" y2="258" stroke="#ff5b35" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" marker-end="url(#ao)"/>
+  <text x="745" y="226" class="s">logs,</text>
+  <text x="745" y="240" class="s">metrics</text>
+
+  <!-- Legend -->
+  <line x1="230" y1="394" x2="262" y2="394" stroke="#151713" stroke-width="1.8" marker-end="url(#ak)"/>
+  <text x="272" y="398" class="s">request path</text>
+  <line x1="400" y1="394" x2="432" y2="394" stroke="#2366ff" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="442" y="398" class="s">delivery path</text>
+  <line x1="580" y1="394" x2="612" y2="394" stroke="#ff5b35" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" marker-end="url(#ao)"/>
+  <text x="622" y="398" class="s">telemetry</text>
+  <text x="230" y="422" class="s">Least privilege: the runtime identity holds one role, Firestore data read and write.</text>
+</svg>

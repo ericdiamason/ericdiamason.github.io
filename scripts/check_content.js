@@ -5,7 +5,7 @@
  * 2. Every symptom points at a real project; slugs and numbers are unique.
  * 3. Every link is https; every credential has what it needs.
  * 4. Every local file referenced by index.html exists.
- * 5. Leak guard: no client or employer names, private IPs or cloud resource IDs
+ * 5. Leak guard: no client or employer names, private IPs or cloud resource IDs (including GCP project IDs and service-account numbers)
  *    anywhere in the public repository. The site promises anonymised production
  *    work, and this check keeps that promise.
  */
@@ -51,6 +51,11 @@ if (d) {
     for (const f of ["problem", "intervention", "value"]) if (!p.executive || !p.executive[f]) fail(`project '${p.slug}' is missing executive.${f}`);
     for (const f of ["architecture", "decisions"]) if (!p.technical || !p.technical[f]) fail(`project '${p.slug}' is missing technical.${f}`);
     if (!p.technical || !Array.isArray(p.technical.stack) || !p.technical.stack.length) fail(`project '${p.slug}' has no technical.stack`);
+    if (p.diagram) {
+      if (!/^assets\/diagrams\/[\w.-]+\.svg$/.test(p.diagram.src || "")) fail(`project '${p.slug}' diagram.src must be an svg under assets/diagrams/`);
+      else if (!fs.existsSync(path.join(ROOT, p.diagram.src))) fail(`project '${p.slug}' diagram file is missing: ${p.diagram.src}`);
+      if (!p.diagram.alt || p.diagram.alt.length < 40) fail(`project '${p.slug}' diagram needs descriptive alt text`);
+    }
     if (!Array.isArray(p.links)) fail(`project '${p.slug}' links must be an array`);
     for (const l of p.links || []) if (!l.label || !isHttps(l.url)) fail(`project '${p.slug}' has a bad link: ${JSON.stringify(l)}`);
   }
@@ -87,7 +92,7 @@ for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(`ind
 try { JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch (e) { fail("JSON-LD in index.html is not valid JSON"); }
 
 // ---- 5. leak guard
-const FORBIDDEN = /libango|fusion\s?media|\blec\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b|ocid1\./i;
+const FORBIDDEN = /libango|fusion\s?media|\blec\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b|ocid1\.|\bproject-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}|\b\d{12}(?:-compute@developer|@cloudbuild)/i;
 const UNFINISHED = /\bTODO\b|\bFIXME\b|lorem ipsum|\bTBD\b/i;
 const TEXT = new Set([".html", ".js", ".css", ".md", ".xml", ".txt", ".svg", ".yml", ".yaml", ".sh", ".conf", ".example", ".service", ".timer", ".json"]);
 const SKIP = new Set([".git", "node_modules", "_site"]);

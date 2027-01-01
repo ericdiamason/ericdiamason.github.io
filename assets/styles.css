@@ -151,6 +151,11 @@ h1 em { color: var(--blue); font-style: normal; }
 .detail-block p { margin: 14px 0 0; font-size: 14px; }
 .stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
 .stack span { padding: 5px 8px; border: 1px solid var(--line); background: var(--paper); font: 10px/1.2 var(--mono); }
+.project-diagram { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 24px; background: var(--paper-2); }
+.diagram-scroll { overflow-x: auto; border: 1px solid var(--line-strong); }
+.project-diagram img { display: block; width: 100%; min-width: 720px; height: auto; }
+.project-diagram figcaption { margin-top: 12px; font: 700 12px/1 var(--mono); }
+.project-diagram figcaption a { text-underline-offset: 4px; }
 .project-links { grid-column: 1 / -1; display: flex; gap: 20px; padding: 15px 24px; background: var(--paper); }
 .project-links a { font-size: 12px; font-weight: 700; text-underline-offset: 4px; }
 
